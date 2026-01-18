@@ -1,0 +1,717 @@
+html {
+    scroll-behavior: smooth;
+}
+
+:root {
+    --deep-forest: #1b3022;      /* Warna utama teks & footer */
+    --moss-green: #4a5d23;       /* Hijau lumut tua untuk aksen */
+    --sage-green: #7a942e;       /* Hijau utama (Primary) */
+    --leaf-green: #a3b18a;       /* Hijau daun pucat untuk background ringan */
+    --mint-herbal: #e9f5db;      /* Hijau sangat muda untuk card hover */
+
+    --earth-brown: #5d473a;      /* Warna kayu tua untuk ikon */
+    --clay-terracotta: #b07d62;  /* Warna tanah liat untuk aksen tombol */
+    --warm-sand: #d6cebb;        /* Warna pasir untuk border halus */
+    --soft-cream: #fdfaf5;       /* Background utama (anti-lelah mata) */
+
+    --sky-mist: #d8e2dc;         /* Biru kabut tipis untuk divider */
+    --sun-glow: #ffb703;         /* Kuning madu untuk bintang/rating */
+    --dark-slate: #2f3e46;       /* Abu-abu batu kali untuk teks sekunder */
+
+    --success-nature: #2d6a4f;
+    --white-pure: #ffffff;
+    --azure-vibrant: #4b7bec;
+    --azure-soft: #f0f7ff;       /* Warna lebih terang & manis untuk background */
+    --ivory-silk: #fffefc;      
+        
+
+}
+
+body { 
+    font-family: 'Montserrat', sans-serif; 
+    background: linear-gradient(135deg, var(--azure-soft) 0%, #ffffff 100%) !important;
+    background-attachment: fixed;
+    color: var(--deep-forest);
+}
+
+h1, h2, h3 { 
+    font-family: 'Cinzel', serif; 
+    font-weight: 700;
+    color: var(--success-nature);
+}
+
+/* NAVBAR */
+.navbar { 
+    background: rgba(219, 248, 185, 0.7) !important;
+    backdrop-filter: blur(14px); 
+    -webkit-backdrop-filter: blur(14px);
+    transition: all 0.3s ease;
+    border-bottom: 4px solid var(--sage-green);
+}
+.navbar-brand { 
+    font-family: 'Comfortaa', cursive !important;
+    font-weight: 700; 
+    font-size: 1.6rem !important; 
+    letter-spacing: -1.5px;
+    -webkit-text-fill-color: #2d6a4f;
+    display: inline-block;
+    transition: 0.5s ease;
+}
+.navbar-brand:hover {
+    transform: rotate(-5deg) scale(1.07);
+    filter: hue-rotate(15deg);
+}
+
+/* NAV-LINK (MENU SEBELAH KANAN) */
+.nav-link {
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    color: var(--deep-forest) !important;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    letter-spacing: 2px;
+    margin-left: 20px;
+    position: relative;
+    transition: 0.3s;
+}
+
+/* EFEK GARIS SAAT MENU DI-HOVER */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: #7a942e;
+    transition: 0.3s;
+}
+.nav-link:hover::after {
+    width: 100%;
+    color: var(--sage-green);
+}
+
+/* Btn-Navbar */
+.btn-wellness {
+    background: var(--sage-green); 
+    color: white;
+    padding: 10px 35px; 
+    border-radius: 50px; 
+    border: none;
+    font-weight: 700; 
+    transition: 0.3s;
+}
+.btn-wellness:hover { 
+    background: var(--deep-forest); 
+    color: white;
+    transform: scale(1.05); 
+}
+
+
+/* ============================================================
+   [ULTRA-PREMIUM BRANDING: THE ZEN DROP] 
+   ============================================================ */
+
+.logo-premium-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+.logo-aura {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(circle, rgba(75, 123, 236, 0.4) 0%, transparent 70%);
+    filter: blur(15px);
+    z-index: 1;
+}
+
+/* Animasi Logo Berputar Elegan */
+.logo-premium-wrapper svg {
+    z-index: 2;
+    transition: all 1s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.navbar-brand:hover .logo-premium-wrapper svg {
+    transform: rotateY(180deg); /* Berputar secara 3D */
+    filter: brightness(1.2);
+}
+
+/* Typography Identity */
+.brand-identity {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-top {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+}
+
+.brand-r-lux {
+    font-family: 'Cinzel', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    line-height: 0.8;
+}
+
+.brand-text-lux {
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.brand-bottom {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.brand-est, .brand-year {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.5rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--clay-terracotta);
+}
+
+.brand-line-lux {
+    flex-grow: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--clay-terracotta), transparent);
+    width: 40px;
+}
+
+
+/* CAROUSER */
+.carousel-item { 
+    height: 90vh;
+}
+.carousel-item img { 
+    object-fit: cover; 
+    width: 100%; 
+    height: 100%; 
+    filter: sepia(20%) brightness(80%);
+}
+.carousel-caption {
+    z-index: 2;
+    background: rgba(253, 250, 245, 0.85); 
+    border-left: 9px solid var(--sage-green); /* Aksen garis tebal di samping teks */
+    padding: 30px;
+    border-radius: 0 20px 20px 0;
+}
+.carousel-caption h1 {
+    color: var(--deep-forest);
+}
+.carousel-caption p {
+    color: var(--moss-green);
+}
+
+
+/* SECTION TEXT HEADER*/
+.section-header {
+    position: relative;
+    padding: 120px 0 80px; /* Spasi atas bawah yang sangat lega */
+    overflow: hidden;
+}
+
+/* Container untuk membungkus teks agar tidak meluber keluar layar */
+.bg-text-wrapper {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    transform: translateY(-50%);
+    overflow: hidden; /* Penting: agar teks tidak bikin scroll horizontal */
+    z-index: -1;
+    pointer-events: none;
+    white-space: nowrap; /* Agar teks memanjang ke samping, tidak turun ke bawah */
+}
+
+/* Styling Teks Raksasa */
+.bg-text-moving {
+    display: inline-block;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 18vw; /* Sangat besar */
+    color: var(--sage-green);
+    opacity: 0.10;
+    padding-left: 100%; /* Posisi awal di luar layar */
+    animation: moveLeft 40s linear infinite; /* Gerak pelan selama 40 detik */
+}
+
+/* Keyframes untuk pergerakan dari Kanan ke Kiri */
+@keyframes moveLeft {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+}
+
+/* Jika ingin gerak dari Kiri ke Kanan, gunakan ini */
+.move-right {
+    animation: moveRight 40s linear infinite;
+}
+
+@keyframes moveRight {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.main-title {
+    font-family: 'Montserrat', sans-serif; 
+    font-weight: 800; 
+    color: var(--deep-forest); 
+    font-size: clamp(2.5rem, 5vw, 4.5rem); /* Ukuran dinamis: kecil di HP, besar di Desktop */
+    line-height: 1.1;
+    letter-spacing: -2px;
+}
+
+.highlight-text {
+    color: var(--sage-green);
+    position: relative;
+    display: inline-block;
+}
+
+/* Aksen coretan tangan di bawah kata highlight */
+.highlight-text::after {
+    content: "";
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    width: 100%;
+    height: 12px; 
+    background: var(--mint-herbal);
+    z-index: -1;
+    border-radius: 10px;
+}
+
+/* CARDS */
+.feature-card {
+    border: none; 
+    border-radius: 30px; 
+    transition: 0.5s ease;
+    box-shadow: 0 15px 35px rgba(122, 148, 46, 0.1);
+    text-align: center !important; 
+    padding: 0 !important;
+    overflow: visible !important;
+}
+.feature-card:hover { transform: translateY(-15px); }
+.icon-circle {
+    width: 70px; 
+    height: 70px; 
+    border-radius: 50%;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    font-size: 2rem; 
+    position: absolute;
+    bottom: -35px; /* Menghalangi garis antara gambar dan teks */
+    left: 30px; 
+    z-index: 10;
+    margin: 0 !important; 
+    border: 5px solid #fff; /* Bingkai putih agar ikon "keluar" dari gambar */
+}
+
+.card1 {
+    background-color: #f4f7ed !important; border-bottom: 5px solid var(--sage-green) !important;
+}
+.card1 .icon-circle {
+    background-color: var(--sage-green) !important; color: white !important;
+}
+
+.card2 {
+    background-color: #fdf5f2 !important; border-bottom: 5px solid var(--clay-terracotta) !important;
+}
+.card2 .icon-circle {
+    background-color: var(--clay-terracotta) !important; color: white !important;
+}
+
+.card3 {
+    background-color: #f1f3ee !important; border-bottom: 5px solid var(--moss-green) !important;
+}
+.card3 .icon-circle {
+    background-color: var(--moss-green) !important; color: white !important;
+}
+
+.card-media {
+    position: relative;
+    height: 220px; /* Tinggi area foto/video */
+    overflow: hidden;
+    border-radius: 30px 30px 0 0;
+}
+
+.card-media img, .card-media video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.card-body-content {
+    padding: 50px 30px 30px 30px; /* Padding atas lebih besar karena ada Video */
+}
+
+
+/* ============================================================
+   [PENAMBAHAN BARU: SECTION FILOSOFI SUPER PREMIUM & PANJANG] 
+   ============================================================ */
+
+.philosophy-section {
+    padding: 150px 0; /* Jarak atas bawah lebih lega agar terlihat mewah */
+    background: transparent;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+}
+
+/* Ornamen Garis Halus */
+.philosophy-divider {
+    width: 90px;
+    height: 3px;
+    background: linear-gradient(to right, transparent, #4b7bec, transparent);
+    margin: 30px auto;
+    opacity: 0.4;
+}
+
+/* Teks Utama Pinyon */
+.philosophy-quote {
+    font-family: 'Cormorant Garamond';
+    font-size: 4.5rem;
+    color: var(--clay-terracotta);
+    margin-bottom: 10px;
+    line-height: 1.2;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+    letter-spacing: 3px;
+}
+
+/* Judul Pendamping */
+.philosophy-title {
+    font-family: 'Bodoni Moda', serif;
+    font-weight: 800;
+    font-size: 2.8rem;
+    letter-spacing: -2px;
+    color: var(--deep-forest);
+    margin-bottom: 25px;
+}
+
+/* Narasi Deskripsi yang Menarik */
+.philosophy-desc {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 1.15rem;
+    line-height: 2.2;
+    color: #4a5568;
+    max-width: 800px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.3);
+    padding: 30px;
+    border-radius: 20px;
+
+}
+
+/* Tambahan Aksen Huruf Besar di Awal (Drop Cap) */
+.philosophy-desc::first-letter {
+    font-size: 3rem;
+    float: left;
+    margin-right: 1px;
+    line-height: 1;
+    color: var(--sage-green);
+    font-family: 'Tenor Sans', sans-serif;
+}
+
+/* Garis Vertikal Penuntun Mata */
+.vertical-guide {
+    width: 2px;
+    height: 200px;
+    background: linear-gradient(to bottom, var(--clay-terracotta), transparent);
+    margin: 50px auto 0;
+}
+
+
+/* Animasi Garis Penuntun Mata */
+.visual-guide-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 50px 0;
+}
+
+.line-glow {
+    width: 2px;
+    height: 150px;
+    background: linear-gradient(to bottom, transparent, var(--azure-vibrant), transparent);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Gebrakan: Cahaya Berjalan (Menuntun Mata ke Bawah) */
+.line-glow::after {
+    content: '';
+    position: absolute;
+    top: -100px;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(to bottom, transparent, #fff, transparent);
+    animation: flowLine 3s infinite linear;
+}
+
+@keyframes flowLine {
+    0% { top: -100px; }
+    100% { top: 200px; }
+}
+
+/* Floating Elements (Aksen Pemanis Mata) */
+.float-element {
+    font-family: 'Pinyon Script', cursive;
+    color: var(--azure-vibrant);
+    font-size: 5rem;
+    opacity: 0.2;
+    position: absolute;
+    z-index: -1;
+    user-select: none;
+}
+
+
+/* FORM */
+.form-section { 
+    background: rgba(255, 255, 255, 0.6) !important;
+    border-radius: 40px; 
+    padding: 60px; 
+    border: 2px solid rgba(122, 148, 46, 0.1);
+    box-shadow: 0 20px 50px rgba(27, 48, 34, 0.05);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.form-section::before {
+    content: "☘️";
+    position: absolute;
+    top: -10px;
+    right: -5px;
+    font-size: 5rem;
+    opacity: 0.15;
+    transform: rotate(20deg);
+}
+.form-control { 
+    border-radius: 15px; 
+    border: 1px solid #e0e0e0; 
+    padding: 12px 20px;
+    background: var(--soft-cream);
+}
+
+.emoji-decor {
+    position: absolute;
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 0;
+}
+.e1 { top: 4%; right: 5%; font-size: 4rem; }
+
+
+
+/* TESTIMONI */
+.testimony-section {
+    background-color: #fdfaf5; /* Warna krem sangat lembut */
+    padding: 100px 0;
+}
+
+.testimony-card {
+    background: linear-gradient(145deg, #ffffff, #fdfaf5) !important;
+    border-radius: 25px;
+    padding: 30px;
+    border: 1px solid rgba(122, 148, 46, 0.1);
+    transition: 0.4s;
+    height: 100%;
+}
+
+.testimony-card:hover {
+    box-shadow: 0 20px 40px rgba(1, 24, 9, 0.05);
+    transform: translateY(-10px);
+}
+
+/* Foto Profil Elegan (Kiri) */
+.testimony-img-wrapper {
+    flex-shrink: 0;
+    width: 110px;
+    height: 130px; /* Dibuat sedikit portrait agar elegan */
+    overflow: hidden;
+    border-radius: 20px;
+    position: relative;
+}
+
+.testimony-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Dekorasi Aksen di belakang Foto */
+.testimony-img-wrapper::after {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: 40px;
+    height: 40px;
+    background: var(--mint-herbal);
+    z-index: -1;
+    border-radius: 50%;
+}
+
+/* Teks (Kanan) */
+.testimony-content {
+    padding-left: 25px;
+}
+
+.testimony-name {
+    font-family: 'Lato', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--deep-forest);
+    margin-bottom: 2px;
+}
+
+.testimony-job {
+    font-size: 0.75rem;
+    color: var(--sage-green);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.testimony-text {
+    font-style: italic;
+    font-size: 0.95rem;
+    color: black;
+    line-height: 1.6;
+}
+
+/* FOOTER */
+.footer-simple {
+    background-color: var(--deep-forest);
+    color: var(--soft-cream);
+    padding: 80px 0 40px;
+    font-family: 'Lato', sans-serif;
+    border-top: 10px solid rgba(255, 255, 255, 0.05); /* Garis tipis transparan */
+    letter-spacing: 1px;
+}
+
+.footer-brand {
+    font-family: 'Comfortaa', cursive !important;
+    font-weight: 700;
+    font-size: 1.6rem !important;
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: -1.5px;
+    display: inline-block;
+    transition: 0.5s ease;
+}
+
+.footer-brand:hover {
+    transform: rotate(-5deg) scale(1.07);
+    filter: hue-rotate(15deg);
+    -webkit-text-fill-color: #2d6a4f;
+}
+
+.footer-list {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-list li {
+    margin-bottom: 10px;
+}
+
+.footer-list a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: 0.3s ease;
+}
+
+.footer-list a:hover {
+    color: var(--sage-green);
+}
+
+/* Newsletter Bergaya Underline (Sangat Elegan) */
+.newsletter-minimal {
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    background: transparent;
+    color: #fff;
+    padding: 10px 0;
+    width: 100%;
+    margin-bottom: 20px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.newsletter-minimal:focus {
+    border-bottom: 1px solid var(--sage-green);
+}
+
+.btn-minimal {
+    color: var(--sage-green);
+    text-transform: uppercase;
+    font-weight: 800;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    padding: 0;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn-minimal:hover {
+    color: #fff;
+}
+
+
+
+/* Alert Kustom */
+.custom-alert {
+    position: fixed;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--deep-forest);
+    color: white;
+    padding: 15px 40px;
+    border-radius: 50px;
+    z-index: 9999;
+    transition: 0.5s ease;
+    font-family: 'Tenor Sans', sans-serif;
+    border: 2px solid var(--sage-green);
+}
+.custom-alert.show { top: 30px; }
+
+/* --- [PERBAIKAN RESPONSIVE MENU HP] --- */
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        background: rgba(255, 255, 255, 0.98); /* Background putih bersih saat menu dibuka */
+        padding: 20px;
+        border-radius: 20px;
+        margin-top: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+    
+    .nav-link {
+        margin: 10px 0 !important;
+    }
+
+    /* Ukuran teks filosofi agar tidak kebesaran di HP */
+    .philosophy-quote {
+        font-size: 3rem !important;
+    }
+    .philosophy-title {
+        font-size: 2.2rem !important;
+    }
+}
